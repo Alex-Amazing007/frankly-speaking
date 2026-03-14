@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frankly Speaking — Regulation & Resilience Workbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FBF6EE;
+  --card: #FFFFFF;
+  --text: #2A2018;
+  --muted: #8A7665;
+  --border: #E8DDD0;
+  --green: #1A4D3A;
+  --green-light: #E8F2EC;
+  --terra: #C4522A;
+  --terra-light: #FAF0EB;
+  --teal: #2B7A6F;
+  --teal-light: #E4F2F0;
+  --gold: #C9920D;
+  --gold-light: #FBF3E0;
+  --purple: #5B4A8A;
+  --purple-light: #F0EDF8;
+  --blue: #2E6AA0;
+  --blue-light: #EAF2FA;
+  --coral: #C43A5A;
+  --coral-light: #FAEDF0;
+  --sage: #4A7A5A;
+  --sage-light: #EBF4EE;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 16px rgba(42,32,24,0.08);
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ─── SCREENS ─────────────────────────────────────────── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ─── LANDING ──────────────────────────────────────────── */
+#landing {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(160deg, #FBF6EE 60%, #E8F2EC 100%);
+}
+
+.brand-badge {
+  background: var(--green);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+}
+
+.landing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 600;
+  color: var(--green);
+  text-align: center;
+  line-height: 1.15;
+  max-width: 560px;
+  margin-bottom: 0.6rem;
+}
+
+.landing-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: center;
+  max-width: 400px;
+  margin-bottom: 2.5rem;
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 1.5rem;
+}
+
+.mode-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.8rem 1.4rem;
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.mode-card.parent:hover, .mode-card.parent.selected { border-color: var(--terra); }
+.mode-card.teen:hover, .mode-card.teen.selected { border-color: var(--teal); }
+.mode-card.selected { box-shadow: var(--shadow); }
+
+.mode-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.8rem;
+  font-size: 24px;
+}
+
+.mode-card.parent .mode-icon { background: var(--terra-light); }
+.mode-card.teen .mode-icon { background: var(--teal-light); }
+
+.mode-label {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.mode-card.parent .mode-label { color: var(--terra); }
+.mode-card.teen .mode-label { color: var(--teal); }
+
+.mode-desc { font-size: 0.8rem; color: var(--muted); }
+
+.lang-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.8rem;
+}
+
+.lang-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  color: var(--muted);
+  transition: var(--transition);
+}
+
+.lang-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.start-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  display: none;
+}
+
+.start-btn:hover { background: #0F3024; transform: translateY(-2px); }
+.start-btn.visible { display: block; }
+
+/* ─── EMOTION CHECK-IN ──────────────────────────────────── */
+#emotion {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.emotion-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.emotion-sub {
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  text-align: center;
+  max-width: 340px;
+}
+
+.emotion-grid {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 420px;
+  margin-bottom: 2rem;
+}
+
+.emotion-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 80px;
+  font-family: inherit;
+}
+
+.emotion-btn:hover { transform: scale(1.05); box-shadow: var(--shadow); }
+.emotion-btn.selected { border-color: var(--green); background: var(--green-light); }
+.emotion-emoji { font-size: 28px; }
+.emotion-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+
+.emotion-next {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.emotion-next.ready { opacity: 1; pointer-events: auto; }
+.emotion-next:hover { background: #0F3024; }
+
+/* ─── MAIN APP ────────────────────────────────────────── */
+#app {
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top Header */
+.app-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px rgba(42,32,24,0.06);
+}
+
+.header-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.header-mode-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.header-mode-badge.parent { background: var(--terra-light); color: var(--terra); }
+.header-mode-badge.teen { background: var(--teal-light); color: var(--teal); }
+
+.header-progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.progress-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.progress-dot.active { background: var(--green); transform: scale(1.4); }
+.progress-dot.done { background: var(--green); opacity: 0.5; }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.icon-btn {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--muted);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.icon-btn:hover { border-color: var(--green); color: var(--green); }
+
+/* App Body */
+.app-body {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 1.2rem 0;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sidebar-section {
+  padding: 0.5rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.unit-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 1.2rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.unit-nav-btn:hover { background: var(--bg); }
+.unit-nav-btn.active { background: var(--bg); border-left-color: var(--green); }
+
+.unit-nav-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.unit-nav-text { flex: 1; min-width: 0; }
+.unit-nav-num { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+.unit-nav-title {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unit-nav-check {
+  font-size: 12px;
+  color: var(--green);
+  opacity: 0;
+}
+
+.unit-nav-btn.done .unit-nav-check { opacity: 1; }
+
+/* Content Area */
+.content {
+  padding: 2rem;
+  max-width: 780px;
+  width: 100%;
+}
+
+.unit-header {
+  margin-bottom: 2rem;
+}
+
+.unit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.unit-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 600;
+  color: var(--green);
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+
+.unit-insight {
+  background: var(--green-light);
+  border-left: 3px solid var(--green);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.9rem;
+  color: var(--green);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+/* Exercise Sections */
+.exercise-section {
+  margin-bottom: 2.5rem;
+}
+
+.exercise-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exercise-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* Cards for exercises */
+.exercise-cards { display: flex; flex-direction: column; gap: 0.8rem; }
+
+.exercise-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.exercise-card:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(26,77,58,0.08); }
+
+.exercise-card-header {
+  padding: 0.7rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.exercise-card-body {
+  display: grid;
+  gap: 0;
+}
+
+.field-group {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.field-group:last-child { border-bottom: none; }
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.field-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: transparent;
+  resize: none;
+  line-height: 1.5;
+  min-height: 36px;
+}
+
+.field-input::placeholder { color: #C0B4A8; }
+
+.field-input-line {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: transparent;
+  padding: 4px 0;
+  transition: border-color 0.2s;
+}
+
+.field-input-line:focus { border-bottom-color: var(--green); }
+
+/* Multi-column fields */
+.field-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; }
+.field-cols .field-group { border-right: 1px solid var(--border); }
+.field-cols .field-group:last-child { border-right: none; border-bottom: none; }
+
+/* Rating Scale */
+.rating-scale {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.rating-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: none;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: var(--transition);
+  font-family: inherit;
+}
+
+.rating-btn:hover { border-color: var(--green); color: var(--green); }
+.rating-btn.selected { background: var(--green); border-color: var(--green); color: white; }
+
+/* Toolbox boxes */
+.toolbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+.toolbox-box {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 140px;
+}
+
+.toolbox-box-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.toolbox-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text);
+  background: transparent;
+  resize: none;
+  line-height: 1.6;
+  min-height: 90px;
+}
+
+.toolbox-textarea::placeholder { color: #C0B4A8; }
+
+/* Celebration Page */
+.celebration-area {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.celebration-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.celebration-textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: transparent;
+  resize: none;
+  min-height: 60px;
+  line-height: 1.6;
+}
+
+/* Navigation Controls */
+.unit-nav-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.nav-ctrl-btn {
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text);
+}
+
+.nav-ctrl-btn:hover { border-color: var(--green); color: var(--green); }
+.nav-ctrl-btn.primary { background: var(--green); border-color: var(--green); color: white; }
+.nav-ctrl-btn.primary:hover { background: #0F3024; }
+.nav-ctrl-btn:disabled { opacity: 0.3; pointer-events: none; }
+
+.save-indicator {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.save-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* Mobile */
+@media (max-width: 700px) {
+  .app-body { grid-template-columns: 1fr; }
+  .sidebar { display: none; position: fixed; top: 60px; left: 0; width: 80vw; height: calc(100vh - 60px); z-index: 200; box-shadow: 4px 0 24px rgba(0,0,0,0.15); }
+  .sidebar.open { display: block; }
+  .content { padding: 1.2rem; }
+  .mode-cards { grid-template-columns: 1fr 1fr; }
+  .field-cols { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .app-header, .sidebar, .unit-nav-controls, .header-actions { display: none !important; }
+  .app-body { grid-template-columns: 1fr; }
+  .content { max-width: 100%; }
+  body { background: white; }
+}
+
+.fade-in { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<!-- ════ LANDING ════ -->
+<div class="screen active" id="landing">
+  <span class="brand-badge">Frankly Speaking Counselling Services</span>
+  <h1 class="landing-title">Parent–Teen Regulation & Resilience</h1>
+  <p class="landing-sub">A therapeutic workbook to build understanding, communication, and lasting connection.</p>
+
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">English</button>
+    <button class="lang-btn" onclick="setLang('sw')">Kiswahili</button>
+  </div>
+
+  <div class="mode-cards">
+    <div class="mode-card parent" onclick="selectMode('parent')">
+      <div class="mode-icon">🌿</div>
+      <div class="mode-label" id="lbl-parent">Parent</div>
+      <div class="mode-desc" id="lbl-parent-desc">I'm a parent or caregiver</div>
+    </div>
+    <div class="mode-card teen" onclick="selectMode('teen')">
+      <div class="mode-icon">⚡</div>
+      <div class="mode-label" id="lbl-teen">Teen</div>
+      <div class="mode-desc" id="lbl-teen-desc">I'm the young person</div>
+    </div>
+  </div>
+
+  <button class="start-btn" id="startBtn" onclick="goToEmotion()">
+    Begin My Workbook →
+  </button>
+</div>
+
+<!-- ════ EMOTION CHECK-IN ════ -->
+<div class="screen" id="emotion">
+  <p class="emotion-title" id="emotion-title">How are you feeling right now?</p>
+  <p class="emotion-sub" id="emotion-sub">Just a moment of awareness. Nothing is wrong — just notice.</p>
+
+  <div class="emotion-grid">
+    <button class="emotion-btn" onclick="selectEmotion(this,'calm')"><span class="emotion-emoji">😌</span><span class="emotion-label">Calm</span></button>
+    <button class="emotion-btn" onclick="selectEmotion(this,'anxious')"><span class="emotion-emoji">😟</span><span class="emotion-label">Anxious</span></button>
+    <button class="emotion-btn" onclick="selectEmotion(this,'angry')"><span class="emotion-emoji">😤</span><span class="emotion-label">Frustrated</span></button>
+    <button class="emotion-btn" onclick="selectEmotion(this,'hopeful')"><span class="emotion-emoji">🌱</span><span class="emotion-label">Hopeful</span></button>
+    <button class="emotion-btn" onclick="selectEmotion(this,'tired')"><span class="emotion-emoji">😮‍💨</span><span class="emotion-label">Tired</span></button>
+  </div>
+
+  <button class="emotion-next" id="emotionNext" onclick="goToApp()">Enter Workbook →</button>
+</div>
+
+<!-- ════ MAIN APP ════ -->
+<div class="screen" id="app">
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-logo">Frankly Speaking</div>
+    <div class="header-mode-badge" id="modeBadge">Parent</div>
+    <div class="header-progress" id="progressDots"></div>
+    <div class="header-actions">
+      <button class="icon-btn" id="langToggleBtn" onclick="toggleLang()">SW</button>
+      <button class="icon-btn" onclick="window.print()">⎙ Print</button>
+      <button class="icon-btn" onclick="backToLanding()">← Exit</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-section" id="sb-units-label">UNITS</div>
+      <div id="sidebarUnits"></div>
+    </nav>
+
+    <!-- Content -->
+    <main class="content" id="contentArea"></main>
+  </div>
+</div>
+
+<script>
+// ─── STATE ─────────────────────────────────────────────────────
+let state = {
+  mode: null,
+  lang: 'en',
+  emotion: null,
+  currentUnit: 1,
+  answers: {},
+  done: {}
+};
+
+// ─── UNIT CONFIG ──────────────────────────────────────────────
+const UNITS = [
+  { id:1, title:'Understanding the Neurodivergent Brain', sw:'Kuelewa Ubongo wa Neva-tofauti', color:'var(--purple)', bg:'var(--purple-light)', icon:'🧠' },
+  { id:2, title:'Emotional Regulation in Real Time', sw:'Kudhibiti Hisia Wakati Halisi', color:'var(--teal)', bg:'var(--teal-light)', icon:'💜' },
+  { id:3, title:'Conflict Is Normal — Turning It Into Wins', sw:'Mgongano ni Kawaida', color:'var(--terra)', bg:'var(--terra-light)', icon:'🤝' },
+  { id:4, title:'Executive Function & Motivation', sw:'Utendaji wa Akili & Motisha', color:'var(--gold)', bg:'var(--gold-light)', icon:'⚡' },
+  { id:5, title:'Identity, Confidence & Self-Worth', sw:'Utambulisho & Kujithamini', color:'var(--green)', bg:'var(--green-light)', icon:'✨' },
+  { id:6, title:'Social Navigation & Online Risks', sw:'Mahusiano & Hatari Mtandaoni', color:'var(--blue)', bg:'var(--blue-light)', icon:'🌐' },
+  { id:7, title:'Dopamine, Compulsivity & Healthy Rebellion', sw:'Dopamini & Uasi wa Afya', color:'var(--coral)', bg:'var(--coral-light)', icon:'🔥' },
+  { id:8, title:'Long-Term Support & Future Planning', sw:'Msaada wa Muda Mrefu', color:'var(--sage)', bg:'var(--sage-light)', icon:'🌱' },
+];
+
+const LABELS = {
+  en: {
+    begin: 'Begin My Workbook →',
+    parent: 'Parent', teen: 'Teen',
+    parentDesc: "I'm a parent or caregiver",
+    teenDesc: "I'm the young person",
+    emotionTitle: "How are you feeling right now?",
+    emotionSub: "Just a moment of awareness. Nothing is wrong — just notice.",
+    enter: "Enter Workbook →",
+    save: "Auto-saving",
+    prev: "← Previous", next: "Next Unit →",
+    addRow: "+ Add entry",
+    row: "Entry",
+  },
+  sw: {
+    begin: 'Anza Kitabu Changu →',
+    parent: 'Mzazi', teen: 'Kijana',
+    parentDesc: "Mimi ni mzazi/mlezi",
+    teenDesc: "Mimi ni kijana",
+    emotionTitle: "Unajisikiaje sasa hivi?",
+    emotionSub: "Dakika ya utulivu. Hakuna kitu kibaya — angalia tu.",
+    enter: "Ingia Kwenye Kitabu →",
+    save: "Inakuokoa",
+    prev: "← Nyuma", next: "Sehemu Inayofuata →",
+    addRow: "+ Ongeza rekodi",
+    row: "Rekodi",
+  }
+};
+
+function L(key) { return LABELS[state.lang][key] || LABELS.en[key]; }
+
+// ─── NAVIGATION ────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(lang === 'en' ? 'english' : 'kiswahili')));
+  updateLandingLabels();
+}
+
+function updateLandingLabels() {
+  const l = state.lang;
+  document.getElementById('lbl-parent').textContent = LABELS[l].parent;
+  document.getElementById('lbl-teen').textContent = LABELS[l].teen;
+  document.getElementById('lbl-parent-desc').textContent = LABELS[l].parentDesc;
+  document.getElementById('lbl-teen-desc').textContent = LABELS[l].teenDesc;
+  document.getElementById('startBtn').textContent = LABELS[l].begin;
+  document.getElementById('emotion-title').textContent = LABELS[l].emotionTitle;
+  document.getElementById('emotion-sub').textContent = LABELS[l].emotionSub;
+  document.getElementById('emotionNext').textContent = LABELS[l].enter;
+}
+
+function selectMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector(`.mode-card.${mode}`).classList.add('selected');
+  document.getElementById('startBtn').classList.add('visible');
+}
+
+function goToEmotion() {
+  if (!state.mode) return;
+  showScreen('emotion');
+}
+
+function selectEmotion(el, emotion) {
+  state.emotion = emotion;
+  document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('emotionNext').classList.add('ready');
+}
+
+function goToApp() {
+  if (!state.emotion) return;
+  loadSavedState();
+  showScreen('app');
+  renderAppHeader();
+  renderSidebar();
+  renderUnit(state.currentUnit);
+}
+
+function backToLanding() {
+  state.mode = null;
+  state.emotion = null;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('startBtn').classList.remove('visible');
+  document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('emotionNext').classList.remove('ready');
+  showScreen('landing');
+}
+
+function toggleLang() {
+  state.lang = state.lang === 'en' ? 'sw' : 'en';
+  document.getElementById('langToggleBtn').textContent = state.lang === 'en' ? 'SW' : 'EN';
+  renderSidebar();
+  renderUnit(state.currentUnit);
+}
+
+// ─── APP HEADER ──────────────────────────────────────────────
+function renderAppHeader() {
+  const badge = document.getElementById('modeBadge');
+  badge.textContent = state.mode === 'parent' ? LABELS[state.lang].parent : LABELS[state.lang].teen;
+  badge.className = `header-mode-badge ${state.mode}`;
+  renderProgressDots();
+}
+
+function renderProgressDots() {
+  const wrap = document.getElementById('progressDots');
+  wrap.innerHTML = UNITS.map(u => {
+    const cls = u.id === state.currentUnit ? 'active' : (state.done[u.id] ? 'done' : '');
+    return `<div class="progress-dot ${cls}" onclick="navigateTo(${u.id})" title="${u.title}"></div>`;
+  }).join('');
+}
+
+// ─── SIDEBAR ────────────────────────────────────────────────
+function renderSidebar() {
+  const wrap = document.getElementById('sidebarUnits');
+  wrap.innerHTML = UNITS.map(u => {
+    const title = state.lang === 'sw' ? u.sw : u.title;
+    const active = u.id === state.currentUnit ? 'active' : '';
+    const done = state.done[u.id] ? 'done' : '';
+    return `
+    <button class="unit-nav-btn ${active} ${done}" onclick="navigateTo(${u.id})">
+      <div class="unit-nav-dot" style="background:${u.bg};color:${u.color}">${u.icon}</div>
+      <div class="unit-nav-text">
+        <div class="unit-nav-num">Unit ${u.id}</div>
+        <div class="unit-nav-title">${title}</div>
+      </div>
+      <span class="unit-nav-check">✓</span>
+    </button>`;
+  }).join('');
+}
+
+function navigateTo(id) {
+  saveCurrentAnswers();
+  state.currentUnit = id;
+  renderUnit(id);
+  renderSidebar();
+  renderProgressDots();
+  document.querySelector('.content').scrollTo(0,0);
+}
+
+// ─── SAVE / LOAD ────────────────────────────────────────────
+function saveCurrentAnswers() {
+  const inputs = document.querySelectorAll('[data-key]');
+  inputs.forEach(inp => {
+    state.answers[inp.dataset.key] = inp.value;
+  });
+  const ratingBtns = document.querySelectorAll('.rating-btn.selected');
+  ratingBtns.forEach(btn => {
+    state.answers[btn.dataset.rkey] = btn.dataset.val;
+  });
+  localStorage.setItem('fs_workbook', JSON.stringify(state));
+}
+
+function loadSavedState() {
+  const saved = localStorage.getItem('fs_workbook');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed.mode === state.mode) {
+        state.answers = parsed.answers || {};
+        state.done = parsed.done || {};
+        state.currentUnit = parsed.currentUnit || 1;
+      }
+    } catch(e) {}
+  }
+}
+
+function restoreAnswers() {
+  const inputs = document.querySelectorAll('[data-key]');
+  inputs.forEach(inp => {
+    if (state.answers[inp.dataset.key] !== undefined) {
+      inp.value = state.answers[inp.dataset.key];
+      if (inp.tagName === 'TEXTAREA') autoResize(inp);
+    }
+  });
+  document.querySelectorAll('.rating-btn').forEach(btn => {
+    if (state.answers[btn.dataset.rkey] === btn.dataset.val) {
+      btn.classList.add('selected');
+    }
+  });
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+
+// ─── UNIT RENDERER ──────────────────────────────────────────
+function renderUnit(id) {
+  const u = UNITS[id-1];
+  const content = document.getElementById('contentArea');
+  content.innerHTML = buildUnit(id, u);
+  content.classList.add('fade-in');
+  setTimeout(() => content.classList.remove('fade-in'), 400);
+  restoreAnswers();
+  // Auto-save on input
+  content.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      if (el.tagName === 'TEXTAREA') autoResize(el);
+      debounce(saveCurrentAnswers, 800)();
+    });
+  });
+}
+
+function buildUnit(id, u) {
+  const units = {
+    1: buildUnit1, 2: buildUnit2, 3: buildUnit3, 4: buildUnit4,
+    5: buildUnit5, 6: buildUnit6, 7: buildUnit7, 8: buildUnit8
+  };
+  const title = state.lang === 'sw' ? u.sw : u.title;
+  const body = units[id](u);
+  return `
+    <div class="unit-header">
+      <div class="unit-tag" style="background:${u.bg};color:${u.color}">${u.icon} Unit ${id}</div>
+      <h1 class="unit-title">${title}</h1>
+    </div>
+    ${body}
+    <div class="unit-nav-controls">
+      <button class="nav-ctrl-btn" onclick="navigateTo(${id-1})" ${id===1?'disabled':''}>← ${L('prev').replace('← ','')}</button>
+      <div class="save-indicator"><div class="save-dot"></div><span>${L('save')}</span></div>
+      ${id < 8
+        ? `<button class="nav-ctrl-btn primary" onclick="markDone(${id})">Next Unit →</button>`
+        : `<button class="nav-ctrl-btn primary" onclick="markDone(8)">Complete ✓</button>`}
+    </div>`;
+}
+
+function markDone(id) {
+  state.done[id] = true;
+  saveCurrentAnswers();
+  if (id < 8) navigateTo(id+1);
+  else { renderSidebar(); renderProgressDots(); }
+}
+
+// ─── REUSABLE COMPONENTS ────────────────────────────────────
+function insight(text) {
+  return `<div class="unit-insight">"${text}"</div>`;
+}
+
+function tableCards(unitId, exerciseName, fields, rows = 4) {
+  const cards = Array.from({length: rows}, (_, i) => {
+    const fieldsHtml = fields.map(f => {
+      const key = `${unitId}_${exerciseName}_${i}_${f.key}`;
+      if (f.rating) {
+        return `<div class="field-group">
+          <div class="field-label">${f.label}</div>
+          <div class="rating-scale">${[1,2,3,4,5].map(n =>
+            `<button class="rating-btn" data-rkey="${key}" data-val="${n}" onclick="selectRating(this,'${key}')">${n}</button>`
+          ).join('')}</div>
+        </div>`;
+      }
+      return `<div class="field-group">
+        <div class="field-label">${f.label}</div>
+        <textarea class="field-input" data-key="${key}" placeholder="${f.placeholder||'Type here...'}" rows="2"></textarea>
+      </div>`;
+    }).join('');
+    return `<div class="exercise-card">
+      <div class="exercise-card-header">${L('row')} ${i+1}</div>
+      <div class="exercise-card-body">${fieldsHtml}</div>
+    </div>`;
+  }).join('');
+  return `<div class="exercise-cards">${cards}</div>`;
+}
+
+function selectRating(btn, key) {
+  document.querySelectorAll(`[data-rkey="${key}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  state.answers[key] = btn.dataset.val;
+  debounce(saveCurrentAnswers, 800)();
+}
+
+function toolboxSection(unitId, name, boxes) {
+  return `<div class="toolbox-grid">${boxes.map((b,i) => `
+    <div class="toolbox-box">
+      <div class="toolbox-box-label">${b.label}</div>
+      <textarea class="toolbox-textarea" data-key="${unitId}_${name}_box${i}" placeholder="${b.placeholder||'Write your thoughts here...'}"></textarea>
+    </div>`).join('')}</div>`;
+}
+
+function sectionHead(title, hint) {
+  return `<div class="exercise-section">
+    <div class="exercise-title">📋 ${title}</div>
+    ${hint ? `<div class="exercise-hint">${hint}</div>` : ''}`;
+}
+
+// ─── DEBOUNCE ───────────────────────────────────────────────
+const timers = {};
+function debounce(fn, delay) {
+  return function() {
+    clearTimeout(timers['_']);
+    timers['_'] = setTimeout(fn, delay);
+  };
+}
+
+// ─── UNIT CONTENT ───────────────────────────────────────────
+function buildUnit1(u) {
+  return `
+  ${insight('Neurodivergent brains process information differently. Behaviour is communication, not defiance.')}
+
+  ${sectionHead("Won't vs Can't Yet — Reframe Exercise",
+    "Think of a recurring conflict. Shift from 'won't' (defiance) to 'can't yet' (skill gap). What support does that suggest?")}
+    ${tableCards(1,'reframe',[
+      {key:'conflict', label:'Recurring Conflict', placeholder:'What keeps happening?'},
+      {key:'old', label:'Old Story', placeholder:'What did I used to think it meant?'},
+      {key:'gap', label:'Skill Gap', placeholder:'What skill is still developing?'},
+      {key:'support', label:'Support Strategy', placeholder:'How can I help instead?'},
+    ], 4)}
+  </div>
+
+  ${sectionHead("Teen Brain Map", "Use this space to draw or write what you know about how your brain works differently.")}
+    <div class="toolbox-grid">
+      <div class="toolbox-box" style="min-height:200px">
+        <div class="toolbox-box-label">My Brain — Notes & Insights</div>
+        <textarea class="toolbox-textarea" data-key="1_brainmap_notes" placeholder="Draw or describe: Where do I feel overwhelmed? What helps me focus? What shuts me down?" style="min-height:160px"></textarea>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildUnit2(u) {
+  return `
+  ${insight('Regulation before correction. You cannot teach a dysregulated brain. Safety first, lesson second.')}
+
+  ${sectionHead("Trigger Tracker",
+    "Track moments when you or your teen lost regulation. The goal is pattern recognition, not blame.")}
+    ${tableCards(2,'triggers',[
+      {key:'trigger', label:'Trigger', placeholder:'What set it off?'},
+      {key:'body', label:'Body Sensation', placeholder:'What did your body feel?'},
+      {key:'emotion', label:'Emotion', placeholder:'What emotion arose?'},
+      {key:'reaction', label:'Reaction', placeholder:'What did you do?'},
+      {key:'needed', label:'What I Needed', placeholder:'What would have helped?'},
+    ], 5)}
+  </div>
+
+  ${sectionHead("Regulation Toolbox Builder",
+    "Everyone needs different tools. Build yours across three categories.")}
+    ${toolboxSection(2,'toolbox',[
+      {label:'🧘 Body-Based Tools', placeholder:'Deep breathing, walking, cold water, stretching...'},
+      {label:'🧠 Mind-Based Tools', placeholder:'Counting, naming emotions, self-talk, grounding...'},
+      {label:'🤝 Connection Tools', placeholder:'Calling someone, asking for a hug, co-regulation...'},
+    ])}
+  </div>`;
+}
+
+function buildUnit3(u) {
+  return `
+  ${insight('The problem is the problem — not the person. Conflict is information, not failure.')}
+
+  ${sectionHead("Script Builder — When I Am Upset",
+    "Practice what to say when emotions are high. Write it out so it's ready when you need it.")}
+    ${tableCards(3,'upset',[
+      {key:'trigger', label:'Trigger Situation', placeholder:'What usually sets this off?'},
+      {key:'feel', label:'What I Feel', placeholder:'Name the emotion...'},
+      {key:'need', label:'What I Need', placeholder:'What would actually help right now?'},
+      {key:'say', label:'What I Can Say', placeholder:'Script it: "When _____, I feel _____, I need _____"'},
+    ], 4)}
+  </div>
+
+  ${sectionHead("Script Builder — When They Are Upset",
+    "Practice how to respond when the other person is in distress.")}
+    ${tableCards(3,'theyupset',[
+      {key:'emotion', label:'Their Emotion', placeholder:'What are they feeling?'},
+      {key:'validate', label:'Validation', placeholder:'"It makes sense that you feel..."'},
+      {key:'boundary', label:'Boundary If Needed', placeholder:'What\'s okay and what isn\'t?'},
+      {key:'solution', label:'Solution Offer', placeholder:'What can we try together?'},
+    ], 4)}
+  </div>
+
+  ${sectionHead("Conflict Reflection Table",
+    "After a conflict has passed, reflect on what happened without blame.")}
+    ${tableCards(3,'reflection',[
+      {key:'happened', label:'What Happened', placeholder:'Briefly describe the event...'},
+      {key:'mypart', label:'My Part', placeholder:'What did I contribute?'},
+      {key:'theirpart', label:'Their Part', placeholder:'What might they have been feeling?'},
+      {key:'lesson', label:'Lesson', placeholder:'What did this conflict teach us?'},
+      {key:'repair', label:'Repair', placeholder:'What would make things right?'},
+    ], 4)}
+  </div>`;
+}
+
+function buildUnit4(u) {
+  return `
+  ${insight('Personalised systems beat generic productivity tools. Work with your brain, not against it.')}
+
+  ${sectionHead("Task Breakdown Sheet",
+    "Big tasks feel impossible. Break them into micro-steps that feel doable.")}
+    ${tableCards(4,'tasks',[
+      {key:'big', label:'Big Task', placeholder:'What needs to happen?'},
+      {key:'step1', label:'Micro Step 1', placeholder:'The very first tiny action...'},
+      {key:'step2', label:'Micro Step 2', placeholder:'After step 1...'},
+      {key:'step3', label:'Micro Step 3', placeholder:'Next...'},
+      {key:'time', label:'Time Estimate', placeholder:'Realistic time? (be generous)'},
+    ], 4)}
+  </div>
+
+  ${sectionHead("Weekly Visual Planner",
+    "Plan each day with your top 3, self-care, and reward. Sustainable pacing matters.")}
+    ${tableCards(4,'planner',[
+      {key:'day', label:'Day', placeholder:'Monday / Tuesday...'},
+      {key:'top3', label:'Top 3 Priorities', placeholder:'Most important things...'},
+      {key:'selfcare', label:'Self-Care', placeholder:'One thing for me today...'},
+      {key:'breaks', label:'Planned Breaks', placeholder:'When will I rest?'},
+      {key:'reward', label:'Reward', placeholder:'What do I get when done?'},
+    ], 7)}
+  </div>`;
+}
+
+function buildUnit5(u) {
+  return `
+  ${insight('Identity is not a fixed thing. It\'s a living, growing, unfolding story — and you are its author.')}
+
+  ${sectionHead("Strength Inventory",
+    "Name your strengths — then find real evidence. Not just 'I'm kind', but when did you show it?")}
+    ${tableCards(5,'strengths',[
+      {key:'strength', label:'Strength', placeholder:'What is this quality?'},
+      {key:'evidence', label:'Evidence', placeholder:'When did I actually show this?'},
+      {key:'use', label:'How To Use It More', placeholder:'Where can I lean into this?'},
+    ], 5)}
+  </div>
+
+  ${sectionHead("Rewriting Self-Talk",
+    "Our inner critic often lies. Challenge negative thoughts with evidence.")}
+    ${tableCards(5,'selftalk',[
+      {key:'negative', label:'Negative Thought', placeholder:'"I\'m so stupid" / "Nobody likes me"...'},
+      {key:'for', label:'Evidence For', placeholder:'What seems to support this thought?'},
+      {key:'against', label:'Evidence Against', placeholder:'What actually contradicts it?'},
+      {key:'balanced', label:'Balanced Thought', placeholder:'A more realistic, kinder version...'},
+    ], 5)}
+  </div>`;
+}
+
+function buildUnit6(u) {
+  return `
+  ${insight('Healthy relationships expand you. Unhealthy ones shrink you. Learn to tell the difference.')}
+
+  ${sectionHead("Friendship Red Flags",
+    "Name behaviours that feel off in friendships or social situations.")}
+    ${tableCards(6,'redflag',[
+      {key:'behaviour', label:'Behaviour', placeholder:'What do they do that feels wrong?'},
+      {key:'feels', label:'How It Feels', placeholder:'What emotion does it trigger?'},
+      {key:'boundary', label:'Boundary Needed', placeholder:'What limit do I want to set?'},
+      {key:'action', label:'Action Plan', placeholder:'What will I actually do?'},
+    ], 5)}
+  </div>
+
+  ${sectionHead("Online Risk Awareness",
+    "Map the platforms you use and the risks you've noticed or experienced.")}
+    ${tableCards(6,'online',[
+      {key:'platform', label:'Platform / App', placeholder:'WhatsApp, TikTok, Instagram...'},
+      {key:'risk', label:'Risk I\'ve Noticed', placeholder:'What can go wrong here?'},
+      {key:'boundary', label:'My Boundary', placeholder:'How do I protect myself?'},
+      {key:'awareness', label:'Parent Awareness', placeholder:'Does a trusted adult know about this?'},
+    ], 4)}
+  </div>`;
+}
+
+function buildUnit7(u) {
+  return `
+  ${insight('Rebellion is not the enemy — it\'s developmental. The goal is healthy rebellion, not suppression.')}
+
+  ${sectionHead("Habit Audit",
+    "Look honestly at habits. No shame — just curiosity about what they're doing for you.")}
+    ${tableCards(7,'habits',[
+      {key:'habit', label:'Habit', placeholder:'What do I keep doing?'},
+      {key:'why', label:'Why I Do It', placeholder:'What need does it meet?'},
+      {key:'shortreward', label:'Short-Term Reward', placeholder:'What do I get right now?'},
+      {key:'longcost', label:'Long-Term Cost', placeholder:'What does it cost me over time?'},
+      {key:'adjustment', label:'Adjustment', placeholder:'What could I try instead?'},
+    ], 5)}
+  </div>
+
+  ${sectionHead("Concern Scale",
+    "Rate the impact and frequency of concerning behaviours. Numbers create clarity.")}
+    ${tableCards(7,'concern',[
+      {key:'behaviour', label:'Behaviour', placeholder:'What are we concerned about?'},
+      {key:'frequency', label:'Frequency', placeholder:'How often does it happen?'},
+      {key:'impact', label:'Impact', placeholder:'What does it affect?'},
+      {key:'level', label:'Concern Level (1–5)', rating: true},
+    ], 5)}
+  </div>`;
+}
+
+function buildUnit8(u) {
+  return `
+  ${insight('This is not the end. It\'s the beginning of a new way of relating to each other.')}
+
+  ${sectionHead("Resilience Blueprint",
+    "Map the future. What goals matter? What skills and support does achieving them need?")}
+    ${tableCards(8,'resilience',[
+      {key:'goal', label:'Goal', placeholder:'What do I want to build toward?'},
+      {key:'skill', label:'Skill Needed', placeholder:'What capability will help me get there?'},
+      {key:'support', label:'Support Required', placeholder:'Who or what do I need?'},
+      {key:'firststep', label:'First Step', placeholder:'The very first thing I can do this week...'},
+    ], 4)}
+  </div>
+
+  ${sectionHead("Celebration Page ✨",
+    "You did something brave by showing up for this. Take a moment to honour that.")}
+    <div class="celebration-area">
+      <div class="celebration-label">🌿 Parent / Caregiver Reflection</div>
+      <textarea class="celebration-textarea" data-key="8_celebrate_parent" placeholder="What am I proud of? What has shifted in how I see my teen?"></textarea>
+    </div>
+    <div class="celebration-area">
+      <div class="celebration-label">⚡ Teen Reflection</div>
+      <textarea class="celebration-textarea" data-key="8_celebrate_teen" placeholder="What have I learned about myself? What do I want people to understand about me?"></textarea>
+    </div>
+    <div class="celebration-area" style="border-color:var(--green)">
+      <div class="celebration-label" style="color:var(--green)">🤝 Our Joint Commitment</div>
+      <textarea class="celebration-textarea" data-key="8_celebrate_joint" placeholder="Together, we commit to... (write this one together)"></textarea>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
